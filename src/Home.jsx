@@ -8,6 +8,7 @@ import { IoGiftOutline } from "react-icons/io5";
 import { motion } from 'framer-motion';
 import { useNavigate } from "react-router-dom";
 import { TiArrowRight } from "react-icons/ti";
+import { FiZap, FiShield, FiUsers, FiTrendingUp } from 'react-icons/fi';
 // import h1 from './assets/h1.jpg'
 // import h2 from './assets/h2.jpg'
 // import h3 from './assets/h3.jpg'
@@ -179,7 +180,32 @@ const iconColorVariants = {
   );
 };
 
+const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2 }
+    }
+  };
 
+  const features = [
+    {
+      title: "Instant Domain Control",
+      metric: "1-click",
+      metricLabel: "DOMAIN ACTIONS",
+      description: "Search, register, transfer, and manage all your domains from one powerful dashboard. Update DNS, renewals, and ownership settings instantly — without complexity.",
+      icon: <FiZap className="text-[#AD9779]" />,
+      iconBg: "bg-[#F7F4F1]",
+    },
+    {
+      title: "Enterprise-Grade Security",
+      metric: "99.9%",
+      metricLabel: "SECURE UPTIME",
+      description: "Keep your websites protected with SSL automation, AI threat detection, firewall monitoring, and secure backups — ensuring maximum uptime and trust for your business.",
+      icon: <FiShield className="text-[#AD9779]" />,
+      iconBg: "bg-[#F7F4F1]",
+    },
+  ];
 
   return (
     <>
@@ -357,7 +383,7 @@ const iconColorVariants = {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
 
-              className="text-4xl md:text-6xl font-bold text-black mb-6">
+              className="text-4xl md:text-6xl font-bold text-[#10172C] mb-6">
               Everything You Need in <span className='bg-[#AD9779] text-transparent bg-clip-text transition-all duration-500'>One Platform</span>
             </motion.h1>
             <motion.p 
@@ -391,6 +417,63 @@ const iconColorVariants = {
         </Link> 
 
   </div>
+
+    <div className="bg-[#FAF9F6] w-full flex flex-col items-center justify-center py-20 px-4 sm:px-6 lg:px-8">
+         
+        <span className="text-[#AD9779] text-sm font-semibold tracking-wide uppercase abc ">
+          Features
+        </span>
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mt-8 mb-6 tracking-tight text-[#10172C] abc leading-tight text-center">
+    Everything You Need to Power Your<br /> <span className="bg-[#AD9779] text-transparent bg-clip-text transition-all duration-500">Online Business</span>
+        </h2>
+        <p className="text-zinc-500 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-20">
+          Ignorre.com brings domains, hosting, servers, and subscriptions together in one intelligent platform — built for speed, security, and effortless scaling.
+        </p>
+
+ <motion.div 
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl w-full abc "
+            >
+              {features.map((feature, index) => (
+                <motion.div
+                  key={index}
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.02, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.1)", borderColor: 'rgb(173, 151, 121)' }}
+                  className="bg-white border border-[#dfd6ca]  p-8 transition-colors duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex justify-between items-start mb-8">
+                      <div className={`p-3 rounded-lg ${feature.iconBg} text-2xl`}>
+                        {feature.icon}
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-zinc-950 ">{feature.metric}</div>
+                        <div className="text-[10px] text-zinc-400 font-bold tracking-widest uppercase abc">
+                          {feature.metricLabel}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <h3 className="text-xl text-zinc-950 font-bold mb-4 abc">
+                      {feature.title}
+                    </h3>
+                    <p className="text-zinc-500 text-sm leading-relaxed abc">
+                      {feature.description}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+             <Link to="/features"> 
+             <button className=" mt-15 bg-[#AD9779] text-white font-medium py-3 px-8 rounded-full transition-all transform hover:scale-105 flex items-center gap-3">
+          Explore More <TiArrowRight className='text-[30px]'/>
+        </button>
+        </Link> 
+
+      </div>
     </>
   )
 }
